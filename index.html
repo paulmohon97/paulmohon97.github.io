@@ -134,7 +134,16 @@ footer{padding:28px 0;font:14px var(--sans);color:var(--muted)}
       <img src="noise_robustness.png" alt="Average CartPole reward of a PPO agent as observation noise increases">
       <figcaption>Average episode reward (maximum 500) against observation noise.</figcaption>
     </figure>
-    <p class="todo">TODO: replace this box with 2 to 3 sentences on what you actually saw, such as the reward without noise, the noise level where it started to drop, and what you would test next. Write only what your results show.</p>
+    <p>With no noise the agent reached the maximum reward of 500, and it stayed near-perfect up to a noise level of 0.1. At 0.2 the average reward fell to roughly 200 with high variance, and at 0.5 and above the agent largely failed. The drop is sharp rather than gradual, so good performance in clean conditions says little about behavior near a failure threshold. This first run used a single seed and random, not adversarial, noise.</p>
+    <h2 style="margin-top:48px">Experiment 2: does training with noise help?</h2>
+    <p>To test a simple remedy, I trained a second PPO agent with random Gaussian noise added to its observations during training (the noise level drawn between 0 and 0.3 each episode). I compared it with the standard agent over three random seeds, using 20 test episodes per noise level.</p>
+    <!-- Numbers below are read from the plot. Check them against your printed table. -->
+    <figure>
+      <img src="noise_robustness_comparison.png" alt="Average CartPole reward of a standard and a noise-trained PPO agent as observation noise increases">
+      <figcaption>Mean reward over 3 seeds; error bars show the spread across seeds.</figcaption>
+    </figure>
+    <p>The noise-trained agent was clearly more robust at moderate noise. At a noise level of 0.2 it averaged roughly 440 against roughly 230 for the standard agent, and at 0.5 roughly 125 against roughly 50. It paid a small price in clean conditions (roughly 490 against 500), and at a noise level of 1.0 both agents failed. So random-noise training helps within and somewhat beyond the range it saw, but it does not give robustness to large perturbations.</p>
+    <p>Limitations: one small environment, three seeds, and random rather than adversarial noise. Next I want to test an adversarial perturbation and compare it against the noise-trained agent.</p>
     <p><a href="https://github.com/paulmohon97">Code on GitHub</a> <!-- TODO: link directly to the experiment repository --></p>
   </div>
 </section>
