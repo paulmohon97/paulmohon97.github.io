@@ -107,7 +107,7 @@ footer{padding:28px 0;font:14px var(--sans);color:var(--muted)}
 <section id="golpo">
   <div class="wrap">
     <h2>GOLPO: balancing what an agent wants with what it must avoid</h2>
-    <p>GOLPO (Game-theoretic Oversight and Learning Protocol) is my working idea for training an agent that balances task reward against harm avoidance. It is at the question-and-baseline stage, and I report no results on GOLPO itself yet. The experiment below is its first step.</p>
+    <p>GOLPO is my working name for a long-term idea: agents that stay safe and robust under adversarial pressure, and that ask for oversight when they are uncertain. It is at an early stage. The experiments below are its first building block, a study of how agents fail under perturbation and attack, and I report no results on GOLPO itself yet.</p>
     <div class="demo">
       <div id="grid" role="img" aria-label="Grid world. Red cells are hazards, pink cells are near hazards, the teal line is the planned route."></div>
       <div class="ctl">
@@ -143,7 +143,16 @@ footer{padding:28px 0;font:14px var(--sans);color:var(--muted)}
       <figcaption>Mean reward over 3 seeds; error bars show the spread across seeds.</figcaption>
     </figure>
     <p>The noise-trained agent was clearly more robust at moderate noise. At a noise level of 0.2 it averaged roughly 440 against roughly 230 for the standard agent, and at 0.5 roughly 125 against roughly 50. It paid a small price in clean conditions (roughly 490 against 500), and at a noise level of 1.0 both agents failed. So random-noise training helps within and somewhat beyond the range it saw, but it does not give robustness to large perturbations.</p>
-    <p>Limitations: one small environment, three seeds, and random rather than adversarial noise. Next I want to test an adversarial perturbation and compare it against the noise-trained agent.</p>
+    <p>Limitations: one small environment, three seeds, and random rather than adversarial noise. The next experiment tests exactly that.</p>
+
+    <h2 style="margin-top:48px">Experiment 3: random noise versus an adversarial attack</h2>
+    <p>I tested both agents against two kinds of perturbation of the same size: random (each observation value shifted by plus or minus the perturbation size) and an adversarial attack (FGSM), which shifts each value in the direction that most reduces the probability of the action the agent would choose.</p>
+    <!-- Numbers below are read from the plot. Check them against your printed table. -->
+    <figure>
+      <img src="adversarial_robustness.png" alt="Average CartPole reward of a standard and a noise-trained PPO agent under random and adversarial perturbation of increasing size">
+      <figcaption>Average reward under random and adversarial (FGSM) perturbation, for the standard agent (left) and the noise-trained agent (right).</figcaption>
+    </figure>
+    <p>The adversarial attack was far more damaging than random perturbation of the same size. At a perturbation size of 0.2, the standard agent fell to roughly 15 under attack against roughly 165 under random perturbation. The noise-trained agent held up well against random perturbation (roughly 400 at 0.2) but collapsed under attack from 0.1 upward (roughly 130). At 0.1 it was actually weaker under attack than the standard agent (roughly 430). Training on random noise therefore gave a false sense of security. These are small tests on one simple environment, and FGSM is a single-step attack. My next step is to train the agent against such attacks, treating attacker and agent as two players in a game.</p>
     <p><a href="https://github.com/paulmohon97">Code on GitHub</a> <!-- TODO: link directly to the experiment repository --></p>
   </div>
 </section>
@@ -156,7 +165,8 @@ footer{padding:28px 0;font:14px var(--sans);color:var(--muted)}
       <dd><a href="https://doi.org/10.1371/journal.pone.0290045">Monkeypox genome mutation analysis using a time-series model based on long short-term memory.</a><br>
       R. K. Pathan, M. A. Uddin, A. M. Paul, M. I. Uddin, Z. Y. Hamd, H. Aljuaid, M. U. Khandaker.
       <p style="margin:10px 0 0">The study applied an LSTM-based time-series model to the analysis of monkeypox genome mutations.</p>
-      <p style="margin:10px 0 0">My contribution was data curation (and resources). The data came from NCBI GenBank: monkeypox genome sequences from infected humans, collected up to July 2022 from about 33 countries. Partial genomes and sequences outside a set length range were removed, which reduced the dataset from 757 to 512 patients, and the data were grouped into Canada, Germany and the rest of the world. The dataset was small and uneven, which taught me how much data limits shape what a model can honestly claim.</p></dd></div>
+      <p style="margin:10px 0 0">My contribution was data curation (and resources). The data came from NCBI GenBank: monkeypox genome sequences from infected humans, collected up to July 2022 from about 33 countries. Partial genomes and sequences outside a set length range were removed, which reduced the dataset from 757 to 512 patients, and the data were grouped into Canada, Germany and the rest of the world. The dataset was small and uneven, which taught me how much data limits shape what a model can honestly claim.</p>
+      <p style="margin:10px 0 0"><a href="https://github.com/paulmohon97/Monkeypox_lstm">Code and data accompanying the paper (GitHub)</a></p></dd></div>
     </dl>
   </div>
 </section>
